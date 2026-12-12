@@ -337,6 +337,12 @@ input::placeholder, textarea::placeholder {
 }
 [data-testid="stNumberInputContainer"]:focus-within { border-color: #65e9df !important; }
 
+/* Kotak pesan (info/warning/success/error) pada Streamlit versi baru */
+[data-testid="stAlertContainer"] {
+  background-color: #102b40 !important;
+  border: 1px solid #367d9a !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
@@ -349,30 +355,7 @@ st.markdown("""
 
 
 st.markdown('<div class="aqua-section">LIVE CLASSIFICATION WORKSPACE · KOTA KENDARI RESEARCH</div>', unsafe_allow_html=True)
-st.markdown(
-    """<div class="aqua-notice warning">
-    <span class="notice-title">⚠ BATASAN DATA</span>
-    WQD merupakan dataset sekunder publik dan belum terbukti berasal dari pengukuran kolam
-    budidaya Kota Kendari atau khusus ikan lele. Hasil aplikasi mereproduksi label WQD
-    (Excellent/Good/Poor), bukan validasi kualitas air lapangan.
-    </div>""",
-    unsafe_allow_html=True,
-)
-
 wq, wm, wf = model["bobot_fusi"]
-if wf == 0:
-    st.markdown(
-        f"""<div class="aqua-notice info">
-        <span class="notice-title">ℹ CATATAN METODOLOGI</span>
-        Optimasi out-of-fold memilih bobot QDA={wq:.2f}, MLP={wm:.2f}, FC-CF={wf:.2f}.
-        Komponen Forward Chaining-CF tetap dihitung dan jejak aturannya ditampilkan,
-        tetapi bobot FC-CF sebesar 0,00 berarti skor CF belum memberi pengaruh numerik
-        pada keputusan akhir. Untuk memastikan ketiga komponen berkontribusi, bobot perlu
-        dioptimasi ulang dengan kendala bobot FC-CF positif dan hasilnya divalidasi kembali.
-        </div>""",
-        unsafe_allow_html=True,
-    )
-
 
 # Navigasi utama di sidebar kiri
 st.sidebar.markdown("""
@@ -532,6 +515,28 @@ elif page == "📄  Prediksi Massal":
 
 elif page == "📊  Evaluasi Hibrida":
     st.subheader("Evaluasi satu sistem hibrida")
+    st.markdown(
+        """<div class="aqua-notice warning">
+        <span class="notice-title">⚠ BATASAN DATA</span>
+        WQD merupakan dataset sekunder publik dan belum terbukti berasal dari pengukuran kolam
+        budidaya Kota Kendari atau khusus ikan lele. Hasil aplikasi mereproduksi label WQD
+        (Excellent/Good/Poor), bukan validasi kualitas air lapangan.
+        </div>""",
+        unsafe_allow_html=True,
+    )
+
+    if wf == 0:
+        st.markdown(
+            f"""<div class="aqua-notice info">
+            <span class="notice-title">ℹ CATATAN METODOLOGI</span>
+            Optimasi out-of-fold memilih bobot QDA={wq:.2f}, MLP={wm:.2f}, FC-CF={wf:.2f}.
+            Komponen Forward Chaining-CF tetap dihitung dan jejak aturannya ditampilkan,
+            tetapi bobot FC-CF sebesar 0,00 berarti skor CF belum memberi pengaruh numerik
+            pada keputusan akhir. Untuk memastikan ketiga komponen berkontribusi, bobot perlu
+            dioptimasi ulang dengan kendala bobot FC-CF positif dan hasilnya divalidasi kembali.
+            </div>""",
+            unsafe_allow_html=True,
+        )
     metrics_file = TABEL / "evaluasi_sistem_hibrida.csv"
     cm_file = TABEL / "confusion_matrix_hibrida.csv"
     if metrics_file.exists():
