@@ -280,6 +280,51 @@ input::placeholder, textarea::placeholder {
 [data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"] {
   background: transparent !important;
 }
+
+/* FINAL OVERRIDES — input controls and readable notice panels */
+[data-testid="stNumberInput"] [data-baseweb="input"],
+[data-testid="stNumberInput"] [data-baseweb="input"] > div,
+[data-testid="stTextInput"] [data-baseweb="input"],
+[data-testid="stTextInput"] [data-baseweb="input"] > div,
+[data-testid="stTextArea"] [data-baseweb="textarea"],
+[data-testid="stTextArea"] [data-baseweb="textarea"] > div {
+  background: #102b40 !important;
+  background-color: #102b40 !important;
+  border-color: #4b879e !important;
+  box-shadow: none !important;
+}
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+}
+[data-testid="stNumberInput"] button {
+  background: #15394d !important;
+  color: #72eee4 !important;
+  border-color: #39738d !important;
+}
+[data-testid="stNumberInput"] button svg { fill: #72eee4 !important; }
+
+/* Do not rely on Streamlit's changing stAlert DOM for the two research notices. */
+.aqua-notice {
+  display: block; width: 100%; box-sizing: border-box;
+  padding: 17px 20px; margin: 12px 0 18px;
+  border-radius: 14px; color: #eaf6ff !important;
+  font: 14px/1.7 'Manrope', sans-serif;
+  opacity: 1 !important;
+}
+.aqua-notice, .aqua-notice * { color: #eaf6ff !important; opacity: 1 !important; }
+.aqua-notice strong { color: #ffffff !important; font-weight: 800; }
+.aqua-notice.warning { background: #302819 !important; border: 1px solid #a17c39 !important; }
+.aqua-notice.info { background: #102b40 !important; border: 1px solid #367d9a !important; }
+.aqua-notice .notice-title { display:block; margin-bottom:4px; font-weight:800; color:#fff4d5 !important; }
+.aqua-notice.info .notice-title { color:#9df4ed !important; }
+
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
@@ -292,21 +337,28 @@ st.markdown("""
 
 
 st.markdown('<div class="aqua-section">LIVE CLASSIFICATION WORKSPACE · KOTA KENDARI RESEARCH</div>', unsafe_allow_html=True)
-st.warning(
-    "**Batasan data:** WQD merupakan dataset sekunder publik dan belum terbukti berasal dari "
-    "pengukuran kolam budidaya Kota Kendari atau khusus ikan lele. Hasil aplikasi mereproduksi "
-    "label WQD (Excellent/Good/Poor), bukan validasi kualitas air lapangan."
+st.markdown(
+    """<div class="aqua-notice warning">
+    <span class="notice-title">⚠ BATASAN DATA</span>
+    WQD merupakan dataset sekunder publik dan belum terbukti berasal dari pengukuran kolam
+    budidaya Kota Kendari atau khusus ikan lele. Hasil aplikasi mereproduksi label WQD
+    (Excellent/Good/Poor), bukan validasi kualitas air lapangan.
+    </div>""",
+    unsafe_allow_html=True,
 )
 
 wq, wm, wf = model["bobot_fusi"]
 if wf == 0:
-    st.info(
-        "**Catatan metodologi dari notebook:** optimasi out-of-fold memilih bobot "
-        f"QDA={wq:.2f}, MLP={wm:.2f}, FC-CF={wf:.2f}. Komponen Forward Chaining-CF tetap "
-        "dihitung dan jejak aturannya ditampilkan, tetapi bobot FC-CF sebesar 0,00 berarti "
-        "skor CF belum memberi pengaruh numerik pada keputusan akhir. Untuk benar-benar "
-        "memastikan ketiga komponen berkontribusi, bobot perlu dioptimasi ulang dengan "
-        "kendala bobot FC-CF positif dan hasilnya divalidasi kembali."
+    st.markdown(
+        f"""<div class="aqua-notice info">
+        <span class="notice-title">ℹ CATATAN METODOLOGI</span>
+        Optimasi out-of-fold memilih bobot QDA={wq:.2f}, MLP={wm:.2f}, FC-CF={wf:.2f}.
+        Komponen Forward Chaining-CF tetap dihitung dan jejak aturannya ditampilkan,
+        tetapi bobot FC-CF sebesar 0,00 berarti skor CF belum memberi pengaruh numerik
+        pada keputusan akhir. Untuk memastikan ketiga komponen berkontribusi, bobot perlu
+        dioptimasi ulang dengan kendala bobot FC-CF positif dan hasilnya divalidasi kembali.
+        </div>""",
+        unsafe_allow_html=True,
     )
 
 
