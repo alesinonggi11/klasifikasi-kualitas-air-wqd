@@ -107,9 +107,6 @@ div[data-baseweb="select"] > div:focus-within {
  border-color:#65e9df !important; box-shadow:0 0 0 2px rgba(101,233,223,.18) !important;
 }
 
-</style>
-""", unsafe_allow_html=True)
-st.markdown("""
 /* ── AQUA INTEL: high-contrast controls and dark notices ── */
 :root { color-scheme: dark !important; }
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
@@ -284,7 +281,8 @@ input::placeholder, textarea::placeholder {
   background: transparent !important;
 }
 </style>
-
+""", unsafe_allow_html=True)
+st.markdown("""
 <div class="aqua-hero"><div class="aqua-orb"></div>
 <div class="aqua-kicker">AQUA INTEL / WATER QUALITY ANALYTICS</div>
 <div class="aqua-title">Klasifikasi Kualitas Air<br><span>Sistem Hibrida Cerdas</span></div>
