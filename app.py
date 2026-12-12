@@ -325,6 +325,18 @@ input::placeholder, textarea::placeholder {
 .aqua-notice .notice-title { display:block; margin-bottom:4px; font-weight:800; color:#fff4d5 !important; }
 .aqua-notice.info .notice-title { color:#9df4ed !important; }
 
+/* Kotak angka pada Streamlit versi baru: latar gelap agar nilai terbaca */
+[data-testid="stNumberInputContainer"] {
+  background-color: #102b40 !important;
+  border: 1px solid #4b879e !important;
+}
+[data-testid="stNumberInputField"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 600 !important;
+}
+[data-testid="stNumberInputContainer"]:focus-within { border-color: #65e9df !important; }
+
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
