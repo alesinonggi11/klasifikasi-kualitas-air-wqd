@@ -9,7 +9,7 @@ import kualitas_air as ka
 BASE = Path(__file__).resolve().parent
 MODEL_PATH = BASE / "hasil" / "model" / "hybrid_wqd_model.pkl"
 TABEL = BASE / "hasil" / "tabel"
-st.set_page_config(page_title="Sistem Hibrida Kualitas Air", page_icon="💧", layout="wide")
+st.set_page_config(page_title="AQUA INTEL | Hybrid Water Quality", page_icon="💧", layout="wide", initial_sidebar_state="collapsed")
 
 
 @st.cache_resource(show_spinner="Memuat sistem hibrida QDA + MLP + FC-CF...")
@@ -27,8 +27,47 @@ def load_dataset():
 model, model_source = load_model()
 stats, X_test, y_test = load_dataset()
 
-st.title("💧 Klasifikasi Kualitas Air Budidaya Perikanan")
-st.caption("Satu sistem hibrida: QDA + MLP + Forward Chaining-Certainty Factor")
+# ── Futuristic Aqua Interface ────────────────────────────────────────────────
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--cyan:#4de3df;--muted:#8fa9bd;--line:rgba(104,205,226,.16)}
+.stApp{background:radial-gradient(ellipse at 8% 0%,rgba(23,144,173,.18),transparent 32%),radial-gradient(ellipse at 92% 8%,rgba(37,105,190,.16),transparent 30%),linear-gradient(160deg,#07111f 0%,#081827 48%,#07111d 100%);color:#e8f5ff;font-family:'Manrope',sans-serif}
+[data-testid="stHeader"]{background:rgba(7,17,31,.78)}
+.block-container{max-width:1440px;padding-top:2rem;padding-bottom:3rem}
+h1,h2,h3,h4,p,label,[data-testid="stMarkdownContainer"]{font-family:'Manrope',sans-serif}
+h1{letter-spacing:-.045em;font-weight:800!important;color:#f2fbff} h2,h3{letter-spacing:-.025em;color:#e9f8ff}
+p,li,label{color:#c2d5e4} [data-testid="stCaptionContainer"]{color:var(--muted)!important} hr{border-color:var(--line)!important}
+.aqua-hero{position:relative;overflow:hidden;padding:30px 34px 28px;border:1px solid rgba(77,227,223,.24);border-radius:24px;background:linear-gradient(115deg,rgba(13,39,57,.96),rgba(10,27,46,.90) 58%,rgba(17,52,72,.82));box-shadow:0 18px 60px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04);margin:0 0 22px}
+.aqua-hero:after{content:"";position:absolute;width:360px;height:360px;right:-90px;top:-190px;border-radius:50%;border:1px solid rgba(77,227,223,.24);box-shadow:0 0 0 28px rgba(77,227,223,.035),0 0 0 58px rgba(77,227,223,.025),0 0 90px rgba(77,227,223,.12)}
+.aqua-kicker{color:#75eee3;font:500 11px 'DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase}
+.aqua-title{margin:10px 0 8px;color:#f3fbff;font-size:clamp(27px,4vw,43px);line-height:1.12;font-weight:800;letter-spacing:-.05em}.aqua-title span{color:#64e7df}
+.aqua-sub{color:#a9c2d4;font-size:14px;max-width:760px;line-height:1.7}.aqua-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.aqua-pill{border:1px solid rgba(105,229,222,.22);background:rgba(49,176,177,.09);color:#b5fff0;border-radius:99px;padding:6px 11px;font:11px 'DM Mono',monospace}
+.aqua-orb{position:absolute;right:9%;top:28%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(140,255,239,.7),rgba(34,176,198,.17) 28%,rgba(32,106,168,.08) 62%,transparent 70%);filter:blur(1px);opacity:.8}
+div[data-testid="stAlert"]{border-radius:14px;border:1px solid var(--line);background:rgba(13,31,48,.76)}
+div[data-testid="stMetric"]{background:linear-gradient(145deg,rgba(16,43,62,.92),rgba(10,27,43,.92));border:1px solid rgba(92,196,218,.17);border-radius:16px;padding:16px 18px;box-shadow:0 10px 28px rgba(0,0,0,.13)}
+[data-testid="stMetricLabel"]{color:#9bb8cb!important;font-size:12px!important}[data-testid="stMetricValue"]{color:#78eee1!important;font-weight:800}
+button[data-baseweb="tab"]{color:#9bb6c9;font-weight:700;border-radius:10px 10px 0 0;padding:13px 16px}button[data-baseweb="tab"][aria-selected="true"]{color:#7af0e4!important;background:rgba(52,183,184,.09)}
+div[data-baseweb="tab-highlight"]{background:#59e5dc!important;height:3px}div[data-testid="stTabs"] [data-baseweb="tab-list"]{gap:7px;border-bottom:1px solid var(--line)}
+div[data-baseweb="input"]>div,div[data-baseweb="select"]>div,[data-testid="stFileUploader"] section{background:rgba(10,27,43,.9)!important;border-color:rgba(107,190,212,.24)!important;border-radius:11px!important;color:#eaf8ff!important}input,textarea{color:#eaf8ff!important}div[data-testid="stNumberInput"] button{color:#72e9df!important}
+.stRadio label{color:#c4d9e8!important}.stButton>button,.stDownloadButton>button{border:1px solid rgba(93,230,220,.38);border-radius:11px;color:#eafffb;background:linear-gradient(110deg,rgba(26,145,151,.92),rgba(32,103,157,.92));font-weight:800;padding:.58rem 1rem;transition:all .18s ease;box-shadow:0 7px 22px rgba(16,148,157,.15)}
+.stButton>button:hover,.stDownloadButton>button:hover{border-color:#8affef;transform:translateY(-1px);box-shadow:0 10px 28px rgba(46,207,205,.22);color:white}
+[data-testid="stDataFrame"],[data-testid="stTable"]{border:1px solid var(--line);border-radius:13px;overflow:hidden}[data-testid="stExpander"]{border:1px solid var(--line);border-radius:13px;background:rgba(12,29,45,.55)}[data-testid="stExpander"] summary{color:#d9f5ff;font-weight:700}
+.aqua-section{color:#73e9df;font:500 10px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;margin:8px 0 5px}.aqua-foot{color:#7695aa;font:10px 'DM Mono',monospace;text-align:center;padding:24px 0 5px;letter-spacing:.08em}
+@media(max-width:700px){.block-container{padding:1rem .8rem 2rem}.aqua-hero{padding:22px 20px;border-radius:18px}.aqua-orb{right:-15px;opacity:.35}button[data-baseweb="tab"]{padding:10px 8px;font-size:12px}}
+</style>
+""", unsafe_allow_html=True)
+st.markdown("""
+<div class="aqua-hero"><div class="aqua-orb"></div>
+<div class="aqua-kicker">AQUA INTEL / WATER QUALITY ANALYTICS</div>
+<div class="aqua-title">Klasifikasi Kualitas Air<br><span>Sistem Hibrida Cerdas</span></div>
+<div class="aqua-sub">Platform analitik kualitas air budidaya perikanan dengan integrasi Quadratic Discriminant Analysis, Multilayer Perceptron, Forward Chaining, dan Certainty Factor dalam satu keputusan klasifikasi.</div>
+<div class="aqua-pills"><span class="aqua-pill">QDA ENGINE</span><span class="aqua-pill">MLP NEURAL NETWORK</span><span class="aqua-pill">FORWARD CHAINING</span><span class="aqua-pill">CERTAINTY FACTOR</span></div></div>
+""", unsafe_allow_html=True)
+
+
+st.markdown('<div class="aqua-section">LIVE CLASSIFICATION WORKSPACE · KOTA KENDARI RESEARCH</div>', unsafe_allow_html=True)
 st.warning(
     "**Batasan data:** WQD merupakan dataset sekunder publik dan belum terbukti berasal dari "
     "pengukuran kolam budidaya Kota Kendari atau khusus ikan lele. Hasil aplikasi mereproduksi "
@@ -46,6 +85,8 @@ if wf == 0:
         "kendala bobot FC-CF positif dan hasilnya divalidasi kembali."
     )
 
+
+st.markdown('<div class="aqua-section">SYSTEM MODULES / NAVIGATION</div>', unsafe_allow_html=True)
 
 tab_pred, tab_massal, tab_eval, tab_about = st.tabs(
     ["🔍 Prediksi Hibrida", "📄 Prediksi Massal", "📊 Evaluasi Hibrida", "ℹ️ Metodologi"]
@@ -225,3 +266,6 @@ with tab_about:
         if path.exists():
             with st.expander(title):
                 st.markdown(path.read_text(encoding="utf-8"))
+
+
+st.markdown("""<div class="aqua-foot">AQUA INTEL · HYBRID QDA / MLP / FC-CF · RESEARCH PROTOTYPE</div>""", unsafe_allow_html=True)
