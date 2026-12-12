@@ -56,6 +56,57 @@ div[data-baseweb="input"]>div,div[data-baseweb="select"]>div,[data-testid="stFil
 [data-testid="stDataFrame"],[data-testid="stTable"]{border:1px solid var(--line);border-radius:13px;overflow:hidden}[data-testid="stExpander"]{border:1px solid var(--line);border-radius:13px;background:rgba(12,29,45,.55)}[data-testid="stExpander"] summary{color:#d9f5ff;font-weight:700}
 .aqua-section{color:#73e9df;font:500 10px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;margin:8px 0 5px}.aqua-foot{color:#7695aa;font:10px 'DM Mono',monospace;text-align:center;padding:24px 0 5px;letter-spacing:.08em}
 @media(max-width:700px){.block-container{padding:1rem .8rem 2rem}.aqua-hero{padding:22px 20px;border-radius:18px}.aqua-orb{right:-15px;opacity:.35}button[data-baseweb="tab"]{padding:10px 8px;font-size:12px}}
+
+/* ── Readability patch: all Streamlit form controls ───────────────────── */
+:root { color-scheme: dark; }
+html, body, [class*="css"], [data-testid="stAppViewContainer"] { color:#eaf6ff !important; }
+[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label,
+[data-testid="stMarkdownContainer"] p, [data-testid="stRadio"] label,
+[data-testid="stCheckbox"] label, [data-testid="stToggle"] label,
+[data-testid="stSlider"] label, [data-testid="stSelectbox"] label,
+[data-testid="stMultiSelect"] label, [data-testid="stNumberInput"] label,
+[data-testid="stTextInput"] label, [data-testid="stTextArea"] label,
+[data-testid="stFileUploader"] label { color:#e1f2ff !important; opacity:1 !important; }
+div[data-baseweb="input"] > div, div[data-baseweb="textarea"] > div,
+div[data-baseweb="select"] > div,
+div[data-testid="stNumberInput"] div[data-baseweb="input"] > div {
+ background:#10283b !important; border:1px solid #3b718c !important; border-radius:11px !important;
+}
+div[data-baseweb="input"] input, div[data-baseweb="textarea"] textarea,
+div[data-testid="stNumberInput"] input, input[type="text"], input[type="number"],
+input[type="date"], input[type="time"] {
+ color:#f4fbff !important; -webkit-text-fill-color:#f4fbff !important;
+ caret-color:#66eee4 !important; background:transparent !important; opacity:1 !important;
+}
+div[data-baseweb="input"] input::placeholder, div[data-baseweb="textarea"] textarea::placeholder,
+input::placeholder, textarea::placeholder { color:#a9c3d5 !important; -webkit-text-fill-color:#a9c3d5 !important; opacity:1 !important; }
+div[data-baseweb="select"] *, div[data-baseweb="popover"] *, ul[role="listbox"] *,
+li[role="option"] *, div[role="option"] * { color:#edf8ff !important; }
+div[data-baseweb="select"] span { color:#f4fbff !important; }
+div[data-baseweb="select"] svg { fill:#8ceee5 !important; }
+div[data-baseweb="popover"], div[data-baseweb="menu"], ul[role="listbox"] {
+ background:#10283b !important; border:1px solid #3b718c !important;
+}
+li[role="option"]:hover, div[role="option"]:hover { background:#1b4960 !important; }
+span[data-baseweb="tag"] { background:#155568 !important; border:1px solid #3b9ca0 !important; }
+span[data-baseweb="tag"] * { color:#f0fffe !important; }
+[data-testid="stRadio"] div[role="radiogroup"] label, [data-testid="stCheckbox"] label,
+[data-testid="stToggle"] label, [data-testid="stRadio"] div[role="radiogroup"] p,
+[data-testid="stCheckbox"] p, [data-testid="stToggle"] p { color:#e1f2ff !important; }
+[data-testid="stSlider"] [data-testid="stTickBarMin"],
+[data-testid="stSlider"] [data-testid="stTickBarMax"] { color:#c4d8e7 !important; }
+[data-testid="stFileUploader"] section { background:#10283b !important; border:1px dashed #4a91a8 !important; }
+[data-testid="stFileUploader"] section *, [data-testid="stFileUploader"] small,
+[data-testid="stFileUploader"] span { color:#e5f5ff !important; opacity:1 !important; }
+[data-testid="stFileUploader"] button { color:#f3ffff !important; background:#155568 !important; border:1px solid #4caeb1 !important; }
+[data-testid="stDataFrame"] *, [data-testid="stTable"] *,
+[data-testid="stExpander"] summary { color:#e8f5ff !important; }
+[data-testid="stCaptionContainer"] *, small, .stCaption { color:#b2c9d9 !important; opacity:1 !important; }
+div[data-baseweb="input"] > div:focus-within, div[data-baseweb="textarea"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within {
+ border-color:#65e9df !important; box-shadow:0 0 0 2px rgba(101,233,223,.18) !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
