@@ -9,7 +9,7 @@ import kualitas_air as ka
 BASE = Path(__file__).resolve().parent
 MODEL_PATH = BASE / "hasil" / "model" / "hybrid_wqd_model.pkl"
 TABEL = BASE / "hasil" / "tabel"
-st.set_page_config(page_title="AQUA INTEL | Hybrid Water Quality", page_icon="💧", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="AQUA INTEL | Hybrid Water Quality", page_icon="💧", layout="wide", initial_sidebar_state="expanded")
 
 
 @st.cache_resource(show_spinner="Memuat sistem hibrida QDA + MLP + FC-CF...")
@@ -110,6 +110,181 @@ div[data-baseweb="select"] > div:focus-within {
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
+/* ── AQUA INTEL: high-contrast controls and dark notices ── */
+:root { color-scheme: dark !important; }
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+  background-color: #071522 !important;
+  color: #eaf6ff !important;
+}
+
+/* Number input / text input: style the OUTER BaseWeb control as well as input text. */
+[data-testid="stNumberInput"] [data-baseweb="input"],
+[data-testid="stTextInput"] [data-baseweb="input"],
+[data-testid="stTextArea"] [data-baseweb="textarea"],
+[data-testid="stDateInput"] [data-baseweb="input"],
+[data-testid="stTimeInput"] [data-baseweb="input"],
+div[data-baseweb="input"] > div,
+div[data-baseweb="textarea"] > div {
+  background: #102b40 !important;
+  background-color: #102b40 !important;
+  border: 1px solid #39738d !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+}
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stDateInput"] input,
+[data-testid="stTimeInput"] input,
+div[data-baseweb="input"] input,
+div[data-baseweb="textarea"] textarea {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #f4fbff !important;
+  -webkit-text-fill-color: #f4fbff !important;
+  caret-color: #62eee2 !important;
+  opacity: 1 !important;
+}
+[data-testid="stNumberInput"] button {
+  color: #72eee4 !important;
+  background: #15394d !important;
+  border-left: 1px solid #39738d !important;
+}
+[data-testid="stNumberInput"] button:hover { background: #1c5266 !important; }
+input::placeholder, textarea::placeholder {
+  color: #9db9ca !important;
+  -webkit-text-fill-color: #9db9ca !important;
+  opacity: 1 !important;
+}
+
+/* Labels and help text */
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] *,
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stRadio"] label,
+[data-testid="stCheckbox"] label,
+[data-testid="stSelectbox"] label,
+[data-testid="stSlider"] label {
+  color: #dcecf7 !important;
+  opacity: 1 !important;
+}
+
+/* Select controls and dropdown menu */
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+  background: #102b40 !important;
+  border: 1px solid #39738d !important;
+}
+[data-testid="stSelectbox"] [data-baseweb="select"] *,
+[data-testid="stMultiSelect"] [data-baseweb="select"] * {
+  color: #f1faff !important;
+}
+[data-baseweb="popover"], [data-baseweb="menu"], ul[role="listbox"] {
+  background: #102b40 !important;
+  border: 1px solid #39738d !important;
+}
+[role="option"], [role="option"] * { color: #f1faff !important; }
+[role="option"]:hover { background: #1b4b60 !important; }
+
+/* Streamlit warning/info/success/error banners: no more pale boxes. */
+[data-testid="stAlert"] {
+  border-radius: 14px !important;
+  border: 1px solid #3b7186 !important;
+  background: #10283a !important;
+  color: #eaf6ff !important;
+}
+[data-testid="stAlert"] > div,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] svg {
+  color: #eaf6ff !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+}
+[data-testid="stAlert"][kind="warning"] {
+  background: #302819 !important;
+  border-color: #9b7837 !important;
+}
+[data-testid="stAlert"][kind="info"] {
+  background: #102b40 !important;
+  border-color: #367d9a !important;
+}
+[data-testid="stAlert"][kind="success"] {
+  background: #102f2d !important;
+  border-color: #328b78 !important;
+}
+[data-testid="stAlert"][kind="error"] {
+  background: #351f29 !important;
+  border-color: #a34b62 !important;
+}
+
+/* Upload area, tables, expanders */
+[data-testid="stFileUploader"] section {
+  background: #102b40 !important;
+  border: 1px dashed #4b91a7 !important;
+}
+[data-testid="stFileUploader"] section *,
+[data-testid="stFileUploader"] button {
+  color: #effaff !important;
+  opacity: 1 !important;
+}
+[data-testid="stExpander"] {
+  background: #0c2233 !important;
+  border: 1px solid #28536a !important;
+  border-radius: 13px !important;
+}
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary * { color: #e6f7ff !important; }
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+  border: 1px solid #28536a !important;
+  border-radius: 12px !important;
+}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {
+  color: #a9c2d3 !important;
+}
+
+/* Left navigation / AQUA INTEL sidebar */
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, #091b2a 0%, #0b2233 58%, #081925 100%) !important;
+  border-right: 1px solid rgba(77,227,223,.22) !important;
+}
+[data-testid="stSidebar"] > div:first-child { background: transparent !important; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #b8cfdd !important; }
+.side-brand { padding: 12px 8px 22px; text-align: left; border-bottom: 1px solid rgba(104,205,226,.16); margin-bottom: 20px; }
+.side-brand-icon { font-size: 29px; margin-bottom: 7px; filter: drop-shadow(0 0 12px rgba(77,227,223,.45)); }
+.side-brand-name { color: #f0fbff; font: 800 21px 'Manrope',sans-serif; letter-spacing: .08em; }
+.side-brand-name span { color: #59e4dc; }
+.side-brand-caption { color: #789eb2; font: 9px 'DM Mono',monospace; letter-spacing: .14em; margin-top: 5px; }
+.side-label { color: #62e5dc; font: 500 10px 'DM Mono',monospace; letter-spacing: .17em; margin: 8px 8px 12px; }
+[data-testid="stSidebar"] [data-testid="stRadio"] > label { display:none !important; }
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] { gap: 7px; }
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label {
+  background: rgba(15,43,62,.58) !important; border: 1px solid rgba(104,205,226,.10) !important;
+  border-radius: 11px !important; padding: 11px 12px !important; color: #c8dce8 !important;
+  transition: all .18s ease; min-height: 42px;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:hover {
+  background: rgba(35,105,119,.28) !important; border-color: rgba(77,227,223,.38) !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {
+  background: linear-gradient(100deg,rgba(31,143,145,.30),rgba(23,83,112,.32)) !important;
+  border-color: rgba(77,227,223,.55) !important; box-shadow: inset 3px 0 #55e5dc, 0 5px 18px rgba(0,0,0,.12);
+  color: #f0fffd !important;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label * { color: inherit !important; }
+.side-status { margin: 28px 5px 10px; padding: 10px 11px; border: 1px solid rgba(77,227,223,.20); border-radius: 10px; background: rgba(28,113,111,.12); color: #9cebe1; font: 9px 'DM Mono',monospace; letter-spacing: .08em; }
+.status-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#59e4a9; margin-right:7px; box-shadow:0 0 9px #59e4a9; }
+.side-footer { color:#6f91a6; font:8px 'DM Mono',monospace; line-height:1.8; letter-spacing:.07em; padding:8px 6px; }
+@media(max-width: 700px) { [data-testid="stSidebar"] { min-width: 245px; } }
+
+/* Plot containers blend into the app surface. */
+[data-testid="stPyplot"], [data-testid="stPlotlyChart"],
+[data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"] {
+  background: transparent !important;
+}
+</style>
+
 <div class="aqua-hero"><div class="aqua-orb"></div>
 <div class="aqua-kicker">AQUA INTEL / WATER QUALITY ANALYTICS</div>
 <div class="aqua-title">Klasifikasi Kualitas Air<br><span>Sistem Hibrida Cerdas</span></div>
@@ -137,11 +312,25 @@ if wf == 0:
     )
 
 
-st.markdown('<div class="aqua-section">SYSTEM MODULES / NAVIGATION</div>', unsafe_allow_html=True)
-
-tab_pred, tab_massal, tab_eval, tab_about = st.tabs(
-    ["🔍 Prediksi Hibrida", "📄 Prediksi Massal", "📊 Evaluasi Hibrida", "ℹ️ Metodologi"]
+# Navigasi utama di sidebar kiri
+st.sidebar.markdown("""
+<div class="side-brand">
+  <div class="side-brand-icon">💧</div>
+  <div class="side-brand-name">AQUA <span>INTEL</span></div>
+  <div class="side-brand-caption">WATER QUALITY ANALYTICS</div>
+</div>
+<div class="side-label">MAIN MENU</div>
+""", unsafe_allow_html=True)
+page = st.sidebar.radio(
+    "Navigasi aplikasi",
+    ["🔍  Prediksi Hibrida", "📄  Prediksi Massal", "📊  Evaluasi Hibrida", "ℹ️  Metodologi"],
+    label_visibility="collapsed",
+    key="main_navigation",
 )
+st.sidebar.markdown("""
+<div class="side-status"><span class="status-dot"></span> HYBRID ENGINE ACTIVE</div>
+<div class="side-footer">QDA · MLP · FORWARD CHAINING-CF<br/>KOTA KENDARI · RESEARCH PROTOTYPE</div>
+""", unsafe_allow_html=True)
 
 
 def show_result(data, actual=None):
@@ -153,8 +342,33 @@ def show_result(data, actual=None):
     color = {0: "normal", 1: "normal", 2: "inverse"}.get(kelas, "normal")
     st.metric("Kualitas air terklasifikasi", nama)
     st.caption("Keputusan akhir diperoleh dari Weighted Decision Fusion QDA + MLP + FC-CF.")
-    score_df = pd.DataFrame({"Skor keputusan hibrida": scores}, index=ka.URUTAN_KELAS)
-    st.bar_chart(score_df, height=220)
+    # Dark-themed chart that visually matches the AQUA INTEL navy/cyan interface.
+    fig, ax = plt.subplots(figsize=(9, 2.8), constrained_layout=True)
+    fig.patch.set_facecolor("#0b1d2b")
+    ax.set_facecolor("#0b1d2b")
+    bars = ax.barh(
+        list(ka.URUTAN_KELAS), scores,
+        color=["#42d6c8", "#319fc1", "#5279a8"],
+        edgecolor="#8af3e7", linewidth=0.7, height=0.52
+    )
+    ax.invert_yaxis()
+    ax.set_xlabel("Skor keputusan hibrida", color="#b8d0df", labelpad=9)
+    ax.tick_params(axis="x", colors="#a9c2d3", labelsize=9)
+    ax.tick_params(axis="y", colors="#e5f5ff", labelsize=10)
+    ax.grid(axis="x", color="#29485b", alpha=0.65, linewidth=0.8)
+    ax.set_axisbelow(True)
+    for spine in ax.spines.values():
+        spine.set_color("#29485b")
+    ax.xaxis.label.set_color("#b8d0df")
+    ax.set_xlim(0, max(float(np.max(scores)) * 1.18, 0.05))
+    for bar, value in zip(bars, scores):
+        ax.text(
+            bar.get_width() + max(float(np.max(scores)) * 0.018, 0.002),
+            bar.get_y() + bar.get_height()/2, f"{value:.4f}",
+            va="center", ha="left", color="#eafcff", fontsize=9, fontweight="bold"
+        )
+    st.pyplot(fig, use_container_width=True)
+    plt.close(fig)
     st.caption("Skor keputusan bukan probabilitas terkalibrasi dan bukan nilai Certainty Factor.")
     if actual is not None:
         st.write("✅ Prediksi sesuai label WQD" if kelas == int(actual) else "❌ Prediksi berbeda dari label WQD")
@@ -188,7 +402,7 @@ def show_result(data, actual=None):
             st.warning("Bobot FC-CF = 0,00 sesuai hasil optimasi notebook; FC-CF belum memengaruhi skor keputusan akhir.")
 
 
-with tab_pred:
+if page == "🔍  Prediksi Hibrida":
     mode = st.radio("Sumber data", ["Input parameter manual", "Pilih sampel dari data uji"], horizontal=True)
     if mode == "Input parameter manual":
         st.write("Masukkan 14 parameter. Nilai awal diisi menggunakan median dataset WQD.")
@@ -221,7 +435,7 @@ with tab_pred:
     show_result(data, actual)
 
 
-with tab_massal:
+elif page == "📄  Prediksi Massal":
     st.write("Unggah CSV atau Excel yang memiliki 14 kolom fitur dengan nama kolom persis seperti dataset WQD.")
     template = pd.DataFrame([stats["median"].to_dict()], columns=ka.FITUR)
     st.download_button("⬇️ Unduh templat CSV", template.to_csv(index=False).encode("utf-8"),
@@ -254,7 +468,7 @@ with tab_massal:
             st.error(f"File tidak dapat diproses: {exc}")
 
 
-with tab_eval:
+elif page == "📊  Evaluasi Hibrida":
     st.subheader("Evaluasi satu sistem hibrida")
     metrics_file = TABEL / "evaluasi_sistem_hibrida.csv"
     cm_file = TABEL / "confusion_matrix_hibrida.csv"
@@ -271,17 +485,32 @@ with tab_eval:
     if cm_file.exists():
         st.markdown("**Confusion Matrix — Sistem Hibrida**")
         cm = pd.read_csv(cm_file, index_col=0)
-        fig, ax = plt.subplots(figsize=(6, 4))
-        image = ax.imshow(cm.values, cmap="Blues")
-        ax.set_xticks(range(3), labels=ka.URUTAN_KELAS, rotation=15)
+        fig, ax = plt.subplots(figsize=(7, 4.8), constrained_layout=True)
+        fig.patch.set_facecolor("#0b1d2b")
+        ax.set_facecolor("#0b1d2b")
+        from matplotlib.colors import LinearSegmentedColormap
+        aqua_map = LinearSegmentedColormap.from_list(
+            "aqua_night", ["#10283a", "#17617a", "#38b9b5", "#a1fff0"]
+        )
+        image = ax.imshow(cm.values, cmap=aqua_map)
+        ax.set_xticks(range(3), labels=ka.URUTAN_KELAS)
         ax.set_yticks(range(3), labels=ka.URUTAN_KELAS)
-        ax.set_xlabel("Prediksi")
-        ax.set_ylabel("Aktual")
-        ax.set_title("Confusion Matrix Sistem Hibrida")
+        ax.set_xlabel("Prediksi", color="#c4dbe8", labelpad=9)
+        ax.set_ylabel("Aktual", color="#c4dbe8", labelpad=9)
+        ax.set_title("Confusion Matrix · Sistem Hibrida", color="#eafaff", pad=14, weight="bold")
+        ax.tick_params(colors="#d9edf6")
+        for spine in ax.spines.values():
+            spine.set_color("#31566a")
+        threshold = float(np.max(cm.values)) * 0.55 if np.size(cm.values) else 0
         for (i, j), value in np.ndenumerate(cm.values):
-            ax.text(j, i, str(value), ha="center", va="center")
-        fig.colorbar(image, ax=ax)
-        st.pyplot(fig)
+            ax.text(j, i, str(value), ha="center", va="center",
+                    color="#06202b" if value > threshold else "#efffff",
+                    fontsize=12, fontweight="bold")
+        cbar = fig.colorbar(image, ax=ax, fraction=0.046, pad=0.04)
+        cbar.ax.yaxis.set_tick_params(color="#bdd3df")
+        plt.setp(cbar.ax.get_yticklabels(), color="#bdd3df")
+        st.pyplot(fig, use_container_width=True)
+        plt.close(fig)
     cf = model["cf_tabel"].copy()
     cf.columns = ["CF Excellent", "CF Good", "CF Poor"]
     cf.insert(0, "Kondisi aturan", [ka.DESKRIPSI_ATURAN[r] for r in cf.index])
@@ -290,7 +519,7 @@ with tab_eval:
     st.caption("Evaluasi dihitung pada 860 data uji yang dipisahkan sebelum pelatihan komponen final.")
 
 
-with tab_about:
+elif page == "ℹ️  Metodologi":
     st.subheader("Arsitektur sistem hibrida")
     st.markdown("""
     1. **Preprocessing:** imputasi median dan StandardScaler di dalam pipeline; parameter dipelajari dari data pengembangan.
