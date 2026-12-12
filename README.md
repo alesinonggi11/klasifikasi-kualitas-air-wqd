@@ -6,39 +6,6 @@ Aplikasi Streamlit ini menggunakan **satu sistem klasifikasi hibrida** yang meng
 
 Dataset `WQD.xlsx` memiliki 4.300 baris, 14 fitur, dan target `Water Quality` dengan label 0, 1, 2. Pemetaan kelas pada notebook: `0 = Excellent`, `1 = Good`, `2 = Poor`.
 
-## Menjalankan aplikasi di Windows / VS Code
-
-1. Ekstrak ZIP ini.
-2. Buka folder `klasifikasi-kualitas-air-wqd` di VS Code.
-3. (Disarankan) Buat virtual environment:
-
-   ```powershell
-   py -m venv .venv
-   .venv\Scripts\activate
-   ```
-
-4. Instal dependensi:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-5. Jalankan aplikasi:
-
-   ```powershell
-   streamlit run app.py
-   ```
-
-Model siap pakai berada di `hasil/model/hybrid_wqd_model.pkl`. Jika model tidak ada atau tidak kompatibel, aplikasi akan melatih ulang komponen final dari `WQD.xlsx` menggunakan parameter yang telah dipilih di notebook.
-
-## Melatih ulang model final
-
-```powershell
-python train_hybrid.py
-```
-
-Skrip ini melatih QDA, MLP, dan tabel CF final pada data pengembangan (3.440 baris) menggunakan parameter terpilih dari notebook. Optimasi out-of-fold untuk memilih parameter dan bobot lengkap terdapat di `penelitian_hibrida.ipynb`.
-
 ## Komponen metodologi
 
 - **QDA:** `QuadraticDiscriminantAnalysis`, `reg_param = 0.00`.
@@ -51,13 +18,6 @@ Skrip ini melatih QDA, MLP, dan tabel CF final pada data pengembangan (3.440 bar
 
   Untuk sampel tanpa aturan FC aktif, bobot QDA dan MLP dinormalisasi ulang seperti di notebook.
 
-## Catatan metodologis yang wajib diperhatikan
-
-Optimasi OOF di notebook memilih `T = 0.05`, `w_QDA = 0.35`, `w_MLP = 0.65`, dan **`w_FC_CF = 0.00`**. Artinya komponen FC-CF tetap dijalankan, skor CF dihitung, dan jejak aturan tersedia, tetapi kontribusi numeriknya terhadap keputusan akhir adalah nol. Secara matematis, hasil fusi yang terpilih setara dengan gabungan QDA dan MLP. Ini bukan diubah diam-diam oleh aplikasi; nilai tersebut mengikuti hasil optimasi notebook. Jika tujuan penelitian mensyaratkan ketiga komponen memberi kontribusi positif, optimasi bobot harus dirancang ulang dengan kendala `w_FC_CF > 0`, lalu hasilnya dievaluasi ulang dan dilaporkan sebagai perubahan metodologi.
-
-## Evaluasi
-
-Aplikasi menampilkan evaluasi **satu sistem hibrida** pada 860 data uji: Accuracy, Macro Precision, Macro Recall, Macro F1, dan confusion matrix. Aplikasi tidak lagi menampilkan tiga prediksi independen QDA, MLP, dan FC-CF.
 
 ## Cakupan dan keterbatasan dataset
 
